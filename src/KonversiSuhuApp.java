@@ -109,16 +109,7 @@ public class KonversiSuhuApp {
         Scanner input = new Scanner(System.in);
         Suhu suhuObj = new Suhu();
 
-        System.out.println("=== Program Konversi Suhu Sederhana ===");
-        System.out.println("1. Celsius ke Fahrenheit");
-        System.out.println("2. Celsius ke Kelvin");
-        System.out.println("3. Fahrenheit ke Celsius");
-        System.out.println("4. Kelvin ke Celsius");
-        System.out.print("Pilih (1-4): ");
-        int pilihan = input.nextInt();
-
-        System.out.print("Masukkan nilai suhu: ");
-        suhuObj.setNilai(input.nextDouble());
+        int pilihan = input(input, suhuObj);
 
         double hasil;
         String dari = "", ke = "";
@@ -152,6 +143,20 @@ public class KonversiSuhuApp {
 
         tampilkanHasil(suhuObj.getNilai(), dari, hasil, ke);
         input.close();
+    }
+
+    private static int input(Scanner input, Suhu suhuObj) {
+        System.out.println("=== Program Konversi Suhu Sederhana ===");
+        System.out.println("1. Celsius ke Fahrenheit");
+        System.out.println("2. Celsius ke Kelvin");
+        System.out.println("3. Fahrenheit ke Celsius");
+        System.out.println("4. Kelvin ke Celsius");
+        System.out.print("Pilih (1-4): ");
+        int pilihan = input.nextInt();
+
+        System.out.print("Masukkan nilai suhu: ");
+        suhuObj.setNilai(input.nextDouble());
+        return pilihan;
     }
 
     /**
